@@ -9,6 +9,12 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.iticbcn.kollect.R
 
+/**
+ * Mostra el formulari de registre i observa els resultats de [RegisterViewModel].
+ *
+ * El Fragment recull els textos i actualitza la interfície; les comprovacions
+ * són al ViewModel.
+ */
 class RegisterFragment : Fragment(R.layout.fragment_register) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val viewModel = ViewModelProvider(this)[RegisterViewModel::class.java]

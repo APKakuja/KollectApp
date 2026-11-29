@@ -12,6 +12,12 @@ import com.iticbcn.kollect.R
 import com.iticbcn.kollect.activities.AppActivity
 import com.iticbcn.kollect.auth.register.RegisterFragment
 
+/**
+ * Mostra el formulari d'inici de sessió i observa els resultats de [LoginViewModel].
+ *
+ * Aquí s'actualitza la pantalla i es fa la navegació; les comprovacions
+ * dels camps són al ViewModel.
+ */
 class LoginFragment : Fragment(R.layout.fragment_login) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val viewModel = ViewModelProvider(this)[LoginViewModel::class.java]
@@ -20,6 +26,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val emailEditText = view.findViewById<TextInputEditText>(R.id.emailEditText)
         val passwordEditText = view.findViewById<TextInputEditText>(R.id.passwordEditText)
 
+        // El Fragment observa l'estat mentre la seva vista està activa.
         viewModel.emailError.observe(viewLifecycleOwner) { isInvalid ->
             emailLayout.error = if (isInvalid) getString(R.string.invalid_email_format) else null
         }
@@ -34,7 +41,6 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         viewModel.loginSucceeded.observe(viewLifecycleOwner) { succeeded ->
             if (succeeded) openApp()
         }
-
         view.findViewById<View>(R.id.registerButton).setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .setReorderingAllowed(true)
