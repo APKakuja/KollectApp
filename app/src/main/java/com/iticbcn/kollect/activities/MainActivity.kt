@@ -5,9 +5,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.iticbcn.kollect.R
-import com.iticbcn.kollect.auth.LoginFragment
+import com.iticbcn.kollect.auth.login.LoginFragment
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,11 +15,6 @@ class MainActivity : AppCompatActivity() {
             if (preferences.getBoolean(DARK_MODE_KEY, false)) AppCompatDelegate.MODE_NIGHT_YES
             else AppCompatDelegate.MODE_NIGHT_NO
         )
-        val splashScreen = installSplashScreen()
-        val splashStartedAt = System.currentTimeMillis()
-        splashScreen.setKeepOnScreenCondition {
-            System.currentTimeMillis() - splashStartedAt < 900
-        }
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         applySystemInsets(R.id.authNavHost)

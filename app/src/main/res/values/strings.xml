@@ -9,6 +9,13 @@
     <string name="invalid_username">Not a valid username</string>
     <string name="invalid_password">Password must be >5 characters</string>
     <string name="login_failed">"Login failed"</string>
+    <string name="invalid_email_format">Escriu un correu electrònic vàlid</string>
+    <string name="invalid_password_length">La contrasenya ha de tenir almenys 8 caràcters i un caràcter especial</string>
+    <string name="login_invalid_credentials">El correu o la contrasenya no són correctes</string>
+    <string name="username_required">Escriu un nom d’usuari</string>
+    <string name="password_requirements">Mínim 8 caràcters i un caràcter especial</string>
+    <string name="account_already_exists">Ja s’ha creat un compte durant aquesta sessió</string>
+    <string name="account_created_login">Compte creat. Ara inicia sessió.</string>
     <string name="password">Contrasenya</string>
     <string name="PasswordHint">Repeteix la contrasenya</string>
     <string name="registerBtnText">REGISTRAR-ME</string>

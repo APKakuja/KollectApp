@@ -1,10 +1,7 @@
 package com.iticbcn.kollect.objectscreen
 
-import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.iticbcn.kollect.R
 import com.iticbcn.kollect.data.ObjectItem
 
 /**
@@ -16,20 +13,12 @@ import com.iticbcn.kollect.data.ObjectItem
 class ObjectAdapter(
     private var items: MutableList<ObjectItem>,
     private val onObjectClick: (ObjectItem) -> Unit
-) : RecyclerView.Adapter<ObjectAdapter.Holder>() {
-
-    /** Holder que identifica les vistes d'una fila d'objecte. */
-    class Holder(parent: ViewGroup) : RecyclerView.ViewHolder(
-        LayoutInflater.from(parent.context).inflate(R.layout.item_object, parent, false)
-    ) {
-        val name: TextView = itemView.findViewById(R.id.objectName)
-        val details: TextView = itemView.findViewById(R.id.objectDetails)
-    }
+) : RecyclerView.Adapter<ObjectViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        Holder(parent)
+        ObjectViewHolder(parent)
 
-    override fun onBindViewHolder(holder: Holder, position: Int) {
+    override fun onBindViewHolder(holder: ObjectViewHolder, position: Int) {
         val item = items[position]
         holder.name.text = item.name
         holder.details.text = item.details

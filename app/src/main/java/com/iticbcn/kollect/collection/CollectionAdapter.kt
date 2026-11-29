@@ -1,11 +1,8 @@
 package com.iticbcn.kollect.collection
 
-import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.TextView
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
-import com.iticbcn.kollect.R
 import com.iticbcn.kollect.data.CollectionItem
 
 /**
@@ -20,19 +17,12 @@ class CollectionAdapter(
     private var items: MutableList<CollectionItem>,
     private val onCollectionClick: (CollectionItem) -> Unit,
     private val onCollectionLongClick: (CollectionItem, View) -> Unit
-) : RecyclerView.Adapter<CollectionAdapter.Holder>() {
-
-    /** Identifica les vistes d'una targeta de colecció. */
-    class Holder(parent: ViewGroup) : RecyclerView.ViewHolder(
-        LayoutInflater.from(parent.context).inflate(R.layout.item_collection, parent, false)
-    ) {
-        val name: TextView = itemView.findViewById(R.id.collectionName)
-    }
+) : RecyclerView.Adapter<CollectionViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        Holder(parent)
+        CollectionViewHolder(parent)
 
-    override fun onBindViewHolder(holder: Holder, position: Int) {
+    override fun onBindViewHolder(holder: CollectionViewHolder, position: Int) {
         val item = items[position]
         holder.name.text = item.name
         holder.itemView.setOnClickListener { onCollectionClick(item) }

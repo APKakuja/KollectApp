@@ -35,5 +35,7 @@
     <style name="Theme.Kollect.Splash" parent="Theme.Kollect">
         <item name="android:windowBackground">@color/cream</item>
         <item name="postSplashScreenTheme">@style/Theme.Kollect</item>
+        <item name="windowSplashScreenBackground">@color/cream</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
     </style>
 </resources>
