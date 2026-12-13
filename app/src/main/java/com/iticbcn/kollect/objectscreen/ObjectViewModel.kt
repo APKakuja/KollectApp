@@ -7,8 +7,8 @@ import com.iticbcn.kollect.data.ObjectItem
 import com.iticbcn.kollect.data.ObjectRepository
 
 /**
- * Coordinates object changes and the collection list's search and condition filters.
- * The repository owns the data; this ViewModel exposes only the currently visible list.
+ * Coordina els canvis d'objectes i els filtres de cerca i estat de la col·lecció.
+ * El repositori gestiona les dades i aquest ViewModel només exposa la llista visible.
  */
 class ObjectViewModel : ViewModel() {
     private val _objects = MutableLiveData<List<ObjectItem>>()

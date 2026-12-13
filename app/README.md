@@ -32,25 +32,16 @@ torna a la pantalla d'inici de sessió quan el registre s'ha completat.
 Les credencials es desen temporalment en variables dins `d'AuthRepository`.
 Aquesta solució és només per aquesta pràctica.
 
-## Llista i filtres d'objectes
+## Gestió i filtre d'objectes
 
-- **ObjectRepository** és la font única de dades dels objectes en memòria. Les
-  operacions d'afegir, modificar i eliminar passen pel repositori, no per una
-  llista mutable dins d'un Fragment.
-- **ObjectViewModel** coordina aquestes operacions i publica la llista visible
-  amb `LiveData`. La pantalla de col·lecció observa aquesta llista; quan torna
-  de la pantalla de detall, la refresca des del repositori.
-- **ObjectAdapter** rep els objectes que s'han de mostrar i actualitza el
-  RecyclerView. **ObjectViewHolder** conserva les referències a les vistes de
-  cada fila perquè l'Adapter les pugui omplir i assignar-hi l'acció de clic.
-- La cerca filtra pel nom o la descripció, sense distingir majúscules i
-  minúscules. El diàleg del botó «Filtrar» aplica també un estat. Si s'utilitzen
-  tots dos criteris, es mostren només els objectes que compleixen la cerca i
-  l'estat seleccionat. Si no hi ha coincidències, es mostra un missatge. El
-  filtratge es calcula al ViewModel i no modifica les dades originals del
-  repositori.
-- Els camps de cerca i filtre tenen etiquetes visibles per a lectors de
-  pantalla; el botó de filtre indica l'estat actiu.
+- `data/ObjectRepository.kt` centralitza la llista d'objectes i les operacions per afegir, consultar, modificar i eliminar-los.
+- `objectscreen/ObjectViewModel.kt` crida el repositori, aplica els filtres i publica la llista visible amb `LiveData`.
+- `objectscreen/AddObjectFragment.kt`, `EditObjectFragment.kt` i `ObjectDetailFragment.kt` fan servir el ViewModel per afegir, editar i eliminar objectes.
+- `collection/CollectionDetailFragment.kt` observa la llista del ViewModel, connecta el camp de cerca i mostra el diàleg del filtre per estat. La cerca mira el nom i la descripció; els dos filtres es poden combinar.
+- `res/layout/fragment_collection_detail.xml` conté els controls de cerca i filtre, el RecyclerView i el missatge que es mostra quan no hi ha coincidències.
+- `objectscreen/ObjectAdapter.kt` i `ObjectViewHolder.kt` mostren cada objecte al RecyclerView.
+
+El filtre només canvia els objectes que es mostren; no modifica la llista original del repositori.
 
 ## Fitxers principals
 

@@ -1,10 +1,11 @@
 package com.iticbcn.kollect.data
 
 /**
- * Single in-memory source of truth for objects.
+ * Única font de dades dels objectes.
  *
- * Screens use this repository through [com.iticbcn.kollect.objectscreen.ObjectViewModel]
- * instead of mutating a Fragment's list directly.
+ * Les pantalles utilitzen aquest repositori mitjançant
+ * [com.iticbcn.kollect.objectscreen.ObjectViewModel] en comptes de modificar
+ * directament una llista d'un Fragment.
  */
 object ObjectRepository {
     private val objects = mutableListOf(
