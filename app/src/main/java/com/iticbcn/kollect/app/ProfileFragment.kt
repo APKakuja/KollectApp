@@ -12,19 +12,22 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.iticbcn.kollect.activities.CollectionActivity
 import com.iticbcn.kollect.R
 import com.iticbcn.kollect.collection.CollectionAdapter
-import com.iticbcn.kollect.collection.CollectionDetailFragment
 import com.iticbcn.kollect.data.CollectionItem
+import com.iticbcn.kollect.objectscreen.ObjectViewModel
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private var collectionAdapter: CollectionAdapter? = null
+    private lateinit var objectViewModel: ObjectViewModel
     private var guideDismissed = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        objectViewModel = ViewModelProvider(this)[ObjectViewModel::class.java]
         val recyclerView = view.findViewById<RecyclerView>(R.id.collectionsRecyclerView)
         collectionAdapter = CollectionAdapter(
             collections.toMutableList(),
@@ -95,7 +98,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                     .setMessage("Vols eliminar «${collection.name}» i els seus objectes?")
                     .setPositiveButton("Eliminar") { _, _ ->
                         collections.removeAll { it.id == collection.id }
-                        CollectionDetailFragment.objects.removeAll { it.collectionId == collection.id }
+                        objectViewModel.deleteForCollection(collection.id)
                         collectionAdapter?.update(collections)
                         updateEmptyGuide(requireView())
                         Toast.makeText(requireContext(), "Col·lecció eliminada", Toast.LENGTH_SHORT).show()

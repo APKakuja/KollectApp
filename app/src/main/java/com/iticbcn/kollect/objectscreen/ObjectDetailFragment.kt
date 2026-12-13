@@ -5,22 +5,23 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
 import com.iticbcn.kollect.activities.ObjectActivity
 import com.iticbcn.kollect.R
-import com.iticbcn.kollect.collection.CollectionDetailFragment
 import com.iticbcn.kollect.app.ProfileFragment
 import android.widget.TextView
 
 class ObjectDetailFragment : Fragment(R.layout.fragment_object_detail) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val objectViewModel = ViewModelProvider(this)[ObjectViewModel::class.java]
         val objectId = requireArguments()
             .getString(ObjectActivity.ARG_OBJECT_ID)
             .orEmpty()
         val collectionId = requireArguments()
             .getString(ObjectActivity.ARG_COLLECTION_ID)
             .orEmpty()
-        val item = CollectionDetailFragment.objects.find { it.id == objectId }
+        val item = objectViewModel.findById(objectId)
         val collection = ProfileFragment.collections.find { it.id == collectionId }
 
         view.findViewById<TextView>(R.id.detailObjectName).text =
@@ -54,10 +55,12 @@ class ObjectDetailFragment : Fragment(R.layout.fragment_object_detail) {
                 .setTitle("Eliminar objecte")
                 .setMessage("Vols eliminar aquest objecte?")
                 .setPositiveButton("Eliminar") { _, _ ->
-                    val removed = CollectionDetailFragment.objects.removeAll { it.id == objectId }
+                    val removed = objectViewModel.delete(objectId)
                     if (removed) {
                         Toast.makeText(requireContext(), "Objecte eliminat", Toast.LENGTH_SHORT).show()
                         requireActivity().finish()
+                    } else {
+                        Toast.makeText(requireContext(), R.string.object_not_found, Toast.LENGTH_SHORT).show()
                     }
                 }
                 .setNegativeButton("Cancel·lar", null)

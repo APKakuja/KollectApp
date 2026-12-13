@@ -22,8 +22,10 @@
             android:layout_weight="1"
             android:hint="@string/search_object">
             <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/objectSearchInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:contentDescription="@string/search_object"
                 android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.button.MaterialButton
@@ -126,6 +128,15 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
+    <TextView
+        android:id="@+id/objectFilterEmptyMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/no_objects_match_filter"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:visibility="gone" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/objectsRecyclerView"
         android:layout_width="match_parent"

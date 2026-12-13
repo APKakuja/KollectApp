@@ -32,9 +32,30 @@ torna a la pantalla d'inici de sessió quan el registre s'ha completat.
 Les credencials es desen temporalment en variables dins `d'AuthRepository`.
 Aquesta solució és només per aquesta pràctica.
 
+## Llista i filtres d'objectes
+
+- **ObjectRepository** és la font única de dades dels objectes en memòria. Les
+  operacions d'afegir, modificar i eliminar passen pel repositori, no per una
+  llista mutable dins d'un Fragment.
+- **ObjectViewModel** coordina aquestes operacions i publica la llista visible
+  amb `LiveData`. La pantalla de col·lecció observa aquesta llista; quan torna
+  de la pantalla de detall, la refresca des del repositori.
+- **ObjectAdapter** rep els objectes que s'han de mostrar i actualitza el
+  RecyclerView. **ObjectViewHolder** conserva les referències a les vistes de
+  cada fila perquè l'Adapter les pugui omplir i assignar-hi l'acció de clic.
+- La cerca filtra pel nom o la descripció, sense distingir majúscules i
+  minúscules. El diàleg del botó «Filtrar» aplica també un estat. Si s'utilitzen
+  tots dos criteris, es mostren només els objectes que compleixen la cerca i
+  l'estat seleccionat. Si no hi ha coincidències, es mostra un missatge. El
+  filtratge es calcula al ViewModel i no modifica les dades originals del
+  repositori.
+- Els camps de cerca i filtre tenen etiquetes visibles per a lectors de
+  pantalla; el botó de filtre indica l'estat actiu.
+
 ## Fitxers principals
 
 - `auth/login/LoginFragment.kt` i `auth/login/LoginViewModel.kt`
 - `auth/register/RegisterFragment.kt` i `auth/register/RegisterViewModel.kt`
 - `auth/AuthRepository.kt`
-
+- `data/ObjectRepository.kt`
+- `objectscreen/ObjectViewModel.kt`, `ObjectAdapter.kt` i `ObjectViewHolder.kt`

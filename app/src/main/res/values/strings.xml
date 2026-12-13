@@ -58,6 +58,12 @@
     <string name="vintage_cards_image">Imatge de la col·lecció Cartes vintage</string>
     <string name="search_object">Buscar objecte</string>
     <string name="filter">FILTRAR</string>
+    <string name="filter_condition_title">Filtrar per estat</string>
+    <string name="filter_all_conditions">Tots els estats</string>
+    <string name="filter_active_condition">Estat: %1$s</string>
+    <string name="cancel">Cancel·lar</string>
+    <string name="object_not_found">No s’ha trobat l’objecte</string>
+    <string name="no_objects_match_filter">No hi ha objectes que coincideixin amb aquests filtres.</string>
     <string name="object_image">Imatge objecte</string>
     <string name="sample_object_name">Carta especial</string>
     <string name="sample_object_details">Carta · Estat: Molt bo</string>

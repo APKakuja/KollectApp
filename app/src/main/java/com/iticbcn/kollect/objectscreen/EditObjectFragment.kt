@@ -6,19 +6,25 @@ import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.iticbcn.kollect.R
 import com.iticbcn.kollect.activities.ObjectActivity
-import com.iticbcn.kollect.collection.CollectionDetailFragment
 import com.iticbcn.kollect.data.objectConditions
 
 class EditObjectFragment : Fragment(R.layout.fragment_edit_object) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val objectViewModel = ViewModelProvider(this)[ObjectViewModel::class.java]
         val objectId = requireArguments()
             .getString(ObjectActivity.ARG_OBJECT_ID)
             .orEmpty()
-        val item = CollectionDetailFragment.objects.find { it.id == objectId }
+        val item = objectViewModel.findById(objectId)
+        if (item == null) {
+            Toast.makeText(requireContext(), R.string.object_not_found, Toast.LENGTH_SHORT).show()
+            requireActivity().finish()
+            return
+        }
 
         val conditionInput = view.findViewById<AutoCompleteTextView>(R.id.objectConditionInput)
         setupConditionDropdown(conditionInput)
@@ -53,10 +59,8 @@ class EditObjectFragment : Fragment(R.layout.fragment_edit_object) {
             val condition = conditionInput.text?.toString()?.trim().orEmpty()
                 .ifEmpty { "Molt bo" }
 
-            val index = CollectionDetailFragment.objects.indexOfFirst { it.id == objectId }
-            if (index >= 0) {
-                val existing = CollectionDetailFragment.objects[index]
-                CollectionDetailFragment.objects[index] = existing.copy(
+            val updated = objectViewModel.update(
+                item.copy(
                     name = name,
                     details = details.ifEmpty { "Sense descripció" },
                     condition = condition,
@@ -64,6 +68,10 @@ class EditObjectFragment : Fragment(R.layout.fragment_edit_object) {
                     acquisitionYear = acquisitionYearInput.text?.toString()?.trim().orEmpty(),
                     price = priceInput.text?.toString()?.trim().orEmpty()
                 )
+            )
+            if (!updated) {
+                Toast.makeText(requireContext(), R.string.object_not_found, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
             Toast.makeText(requireContext(), "Objecte modificat", Toast.LENGTH_SHORT).show()
             parentFragmentManager.popBackStack()
